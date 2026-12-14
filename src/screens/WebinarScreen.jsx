@@ -1,4 +1,4 @@
-import { Play } from 'lucide-react';
+import { Phone, Play } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -25,7 +25,8 @@ export function WebinarScreen({ onOpenVideoSheet, onOpenContactSheet }) {
         <div className="grid grid-cols-2 gap-2.5 pt-1">
           <Button
             fullWidth
-            className="!px-2.5 !text-xs text-center leading-tight"
+            aria-label={webinar.ctaLabel}
+            className="!px-3 !text-xs"
             onClick={() =>
               onOpenVideoSheet({
                 title: webinar.title,
@@ -35,16 +36,18 @@ export function WebinarScreen({ onOpenVideoSheet, onOpenContactSheet }) {
             }
           >
             <Play className="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true" />
-            <span>{webinar.ctaLabel}</span>
+            <span>Watch</span>
           </Button>
 
           <Button
             variant="outline"
             fullWidth
-            className="!px-2.5 !text-xs text-center leading-tight"
+            aria-label={siteData.contact.zoomCard.ctaLabel}
+            className="!px-3 !text-xs"
             onClick={onOpenContactSheet}
           >
-            {siteData.contact.zoomCard.ctaLabel}
+            <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Book</span>
           </Button>
         </div>
       </Card>
