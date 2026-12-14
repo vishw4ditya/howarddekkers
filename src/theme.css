@@ -200,6 +200,11 @@ body,
   display: none;
 }
 
+/* Tints the white logo PNG into the #083440 primary brand tone on light surfaces */
+.logo-primary {
+  filter: brightness(0) saturate(100%) invert(14%) sepia(56%) saturate(1100%) hue-rotate(155deg) brightness(95%) contrast(98%);
+}
+
 /* Subtle screen slide transition */
 @keyframes screenSlideIn {
   from {
