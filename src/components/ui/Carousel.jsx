@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-// Swipeable horizontal scroll-snap carousel with interactive pagination dots.
+// Swipeable horizontal scroll-snap carousel with optional header-aligned or bottom pagination dots.
 export function Carousel({
   items,
   renderItem,
@@ -8,6 +8,9 @@ export function Carousel({
   trackClassName = 'gap-3',
   ariaLabel = 'Carousel',
   showDots = true,
+  headerTitle,
+  headerId,
+  dotsInHeader = false,
 }) {
   const trackRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -45,8 +48,52 @@ export function Carousel({
     setActiveIndex(index);
   };
 
+  const dotsNode = items.length > 1 && (
+    <div
+      className={`flex items-center justify-center gap-1.5 ${dotsInHeader ? '' : 'mt-2.5'}`}
+      role="tablist"
+      aria-label="Slide pagination"
+    >
+      {items.map((item, idx) => {
+        const active = idx === activeIndex;
+        return (
+          <button
+            key={item.id ?? idx}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            aria-label={`Slide ${idx + 1} of ${items.length}`}
+            onClick={() => scrollToSlide(idx)}
+            className="p-1 -m-0.5 flex items-center justify-center"
+          >
+            <span
+              className={`block h-1.5 rounded-full transition-all duration-200 ${
+                dotsInHeader
+                  ? active
+                    ? 'w-2 bg-primary'
+                    : 'w-1.5 bg-dot-inactive'
+                  : active
+                  ? 'w-4 bg-primary'
+                  : 'w-1.5 bg-dot-inactive'
+              }`}
+            />
+          </button>
+        );
+      })}
+    </div>
+  );
+
   return (
     <div role="region" aria-roledescription="carousel" aria-label={ariaLabel}>
+      {headerTitle && (
+        <div className="flex items-center justify-between gap-2 mb-2 px-0.5">
+          <h2 id={headerId} className="text-base font-bold text-ink">
+            {headerTitle}
+          </h2>
+          {showDots && dotsInHeader && dotsNode}
+        </div>
+      )}
+
       <div
         ref={trackRef}
         onScroll={handleScroll}
@@ -59,30 +106,7 @@ export function Carousel({
         ))}
       </div>
 
-      {showDots && items.length > 1 && (
-        <div className="mt-2.5 flex items-center justify-center gap-1.5" role="tablist" aria-label="Slide pagination">
-          {items.map((item, idx) => {
-            const active = idx === activeIndex;
-            return (
-              <button
-                key={item.id ?? idx}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                aria-label={`Slide ${idx + 1} of ${items.length}`}
-                onClick={() => scrollToSlide(idx)}
-                className="p-1.5 -m-1 flex items-center justify-center"
-              >
-                <span
-                  className={`block h-1.5 rounded-full transition-all duration-200 ${
-                    active ? 'w-4 bg-primary' : 'w-1.5 bg-dot-inactive'
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </div>
-      )}
+      {showDots && !dotsInHeader && dotsNode}
     </div>
   );
 }

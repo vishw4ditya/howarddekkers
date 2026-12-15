@@ -10,6 +10,7 @@
   --color-primary: 8 52 64;            /* #083440 (--global-palette1) */
   --color-primary-dark: 13 86 105;     /* #0D5669 (--global-palette2 hover/accent) */
   --color-primary-deep: 5 32 40;       /* #052028 (deep shade of #083440 for hero/overlays) */
+  --color-accent: 94 234 212;          /* #5EEAD4 (luminous teal highlight on dark primary surfaces) */
   --color-ink: 26 32 44;               /* #1A202C (--global-palette3) */
   --color-ink-muted: 74 85 104;        /* #4A5568 (--global-palette5, WCAG AA) */
   --color-border: 214 224 232;         /* #D6E0E8 */

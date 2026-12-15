@@ -19,6 +19,7 @@ export default {
         primary: 'rgb(var(--color-primary) / <alpha-value>)',
         'primary-dark': 'rgb(var(--color-primary-dark) / <alpha-value>)',
         'primary-deep': 'rgb(var(--color-primary-deep) / <alpha-value>)',
+        'accent-glow': 'rgb(var(--color-accent) / <alpha-value>)',
         ink: 'rgb(var(--color-ink) / <alpha-value>)',
         'ink-muted': 'rgb(var(--color-ink-muted) / <alpha-value>)',
         border: 'rgb(var(--color-border) / <alpha-value>)',

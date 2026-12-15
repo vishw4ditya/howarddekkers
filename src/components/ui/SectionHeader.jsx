@@ -1,13 +1,28 @@
 import { ChevronRight } from 'lucide-react';
 
-// Consistent section heading with optional concise action button.
-export function SectionHeader({ title, subtitle, actionLabel, onAction, id }) {
+// Consistent section heading with optional vertical accent bar and concise action button.
+export function SectionHeader({
+  title,
+  subtitle,
+  actionLabel,
+  onAction,
+  id,
+  accentBar = false,
+}) {
   return (
     <div className="flex items-end justify-between gap-2 px-0.5">
       <div className="min-w-0">
-        <h2 id={id} className="text-base font-bold text-ink leading-snug">
-          {title}
-        </h2>
+        <div className="flex items-center gap-2">
+          {accentBar && (
+            <span
+              aria-hidden="true"
+              className="w-1 h-4 rounded-full bg-primary-dark shrink-0"
+            />
+          )}
+          <h2 id={id} className="text-base font-bold text-ink leading-snug">
+            {title}
+          </h2>
+        </div>
         {subtitle && (
           <p className="text-xs text-ink-muted mt-0.5 leading-relaxed">{subtitle}</p>
         )}
