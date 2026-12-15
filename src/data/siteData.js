@@ -126,6 +126,11 @@ export const siteData = {
     image: 'https://howarddekkers.com/wp-content/uploads/2021/09/Howard-Program-MockUp.jpg',
     imageAlt: 'The Financial Freedom is Within Your Reach Program',
     ctaLabel: 'Find out more!',
+    contactCtaLabel: 'Contact us for details',
+    whoItIsFor:
+      'Designed for Average Americans ready to step out of the paycheck-to-paycheck cycle and build a practical plan for financial freedom—even without a high income.',
+    formatNote:
+      'Preview the core approach in the Free 1/2 Hour Training webinar. Full course schedule, pricing, and member access details are shared directly when you contact Howard.',
     points: [
       'The #1 Law you MUST break if you ever hope to achieve financial freedom.',
       'The 2 critical steps to building wealth and financial freedom.',
@@ -136,6 +141,96 @@ export const siteData = {
       'Insider secrets on where others in their financial freedom run are investing their money.',
       'Money management secrets made simple…',
       'And much more!',
+    ],
+    modules: [
+      {
+        id: 'mod-1',
+        title: '1. Mindset & Core Principles',
+        topics: [
+          'The #1 Law you MUST break if you ever hope to achieve financial freedom.',
+          'The TRUTH about earning A LOT of money and why it is not necessary for financial freedom.',
+          'The guiding financial freedom principles, tools, concepts, and strategies I learned from my dad and have perfected over the years.',
+        ],
+      },
+      {
+        id: 'mod-2',
+        title: '2. Your Target & Pitfalls to Avoid',
+        topics: [
+          'The 2 critical steps to building wealth and financial freedom.',
+          'How to determine your EXACT “Financial Freedom” target.',
+          'The financially deadly pitfalls you must AVOID at all costs.',
+        ],
+      },
+      {
+        id: 'mod-3',
+        title: '3. Investing & Simple Money Management',
+        topics: [
+          'Insider secrets on where others in their financial freedom run are investing their money.',
+          'Money management secrets made simple…',
+          'And much more!',
+        ],
+      },
+    ],
+  },
+
+  programsArea: {
+    activeProgram: {
+      id: 'active-financial-freedom',
+      title: 'The Financial Freedom is Within Your Reach Program',
+      status: 'Available now',
+      description: 'Core principles, target setting, and simple money management.',
+      usefulFor: 'Stepping out of the paycheck-to-paycheck cycle.',
+    },
+    proposedPrograms: [
+      {
+        id: 'budgeting-basics',
+        title: 'Budgeting Basics',
+        status: 'Coming soon',
+        description: 'Simple habits for tracking everyday income and spending.',
+        usefulFor: 'Managing monthly cash flow.',
+      },
+      {
+        id: 'debt-payoff-plan',
+        title: 'Debt Payoff Plan',
+        status: 'Coming soon',
+        description: 'Avoiding costly pitfalls with a steady payoff approach.',
+        usefulFor: 'Reducing balances over time.',
+      },
+      {
+        id: 'emergency-fund-builder',
+        title: 'Emergency Fund Builder',
+        status: 'Coming soon',
+        description: 'Setting aside a reserve for unexpected expenses.',
+        usefulFor: 'Building day-to-day stability.',
+      },
+      {
+        id: 'investing-foundations',
+        title: 'Investing Foundations',
+        status: 'Coming soon',
+        description: 'Introductory concepts for putting savings to work.',
+        usefulFor: 'Learning long-term basics.',
+      },
+      {
+        id: 'retirement-readiness',
+        title: 'Retirement Readiness',
+        status: 'Coming soon',
+        description: 'Consistent planning habits across your earning years.',
+        usefulFor: 'Planning income beyond a job.',
+      },
+      {
+        id: 'small-business-money-basics',
+        title: 'Small Business Money Basics',
+        status: 'Coming soon',
+        description: 'Balancing business cash flow, risk, and personal goals.',
+        usefulFor: 'Small-business owners.',
+      },
+      {
+        id: 'financial-freedom-roadmap',
+        title: 'Financial Freedom Roadmap',
+        status: 'Coming soon',
+        description: 'Defining your target and two core wealth steps.',
+        usefulFor: 'Mapping a long-term plan.',
+      },
     ],
   },
 
@@ -307,11 +402,47 @@ export const siteData = {
       lastName: 'Last Name',
       email: 'Email',
       mobile: 'Mobile Number',
+      preferredMethod: 'Preferred Contact Method',
+      preferredTime: 'Preferred Time Window',
       message: 'How can Howard help you?',
       consent: 'By selecting this you agree to our Privacy Policy and Cookie Policy',
     },
+    preferredMethods: ['Zoom Call', 'Phone Call', 'Email'],
+    preferredTimes: [
+      'Morning (9 AM – 12 PM)',
+      'Afternoon (12 PM – 4 PM)',
+      'Evening (4 PM – 7 PM)',
+      'Flexible / Any Time',
+    ],
     submitLabel: "Let's talk",
   },
+
+  faq: [
+    {
+      id: 'faq-income',
+      question: 'Do I need a high income to work toward financial freedom?',
+      answer:
+        'No. The program emphasizes why earning a lot of money is not necessary—Howard’s father earned no more than $35,000 a year in a factory and still built multi-millionaire financial freedom by following a consistent plan.',
+    },
+    {
+      id: 'faq-preview',
+      question: 'How can I preview the approach before reaching out?',
+      answer:
+        'You can watch the Free 1/2 Hour Training webinar, review the 9 student testimonial videos, or watch Howard’s 16 podcast interviews right inside this app.',
+    },
+    {
+      id: 'faq-details',
+      question: 'Where can I get program pricing, schedule, or enrollment details?',
+      answer:
+        'Pricing and member course access are not listed publicly in this app. Contact us for details via the request form, email howard@howarddekkers.com, or call 954-263-4972.',
+    },
+    {
+      id: 'faq-planner',
+      question: 'Is the Financial Freedom Planner financial advice?',
+      answer:
+        'No. The planner provides a simplified educational illustration based on your inputs and stated assumptions—it is not personalized financial, tax, or investment advice.',
+    },
+  ],
 
   notifications: [
     {

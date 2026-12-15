@@ -9,9 +9,10 @@ export function useViewportHeight() {
       const vpHeight = window.visualViewport?.height || window.innerHeight;
       root.style.setProperty('--app-h', `${Math.round(vpHeight)}px`);
 
+      const totalFrameHeight = DESKTOP_FRAME.HEIGHT + (DESKTOP_FRAME.BEZEL_VERTICAL || 0);
       const scale = Math.min(
         DESKTOP_FRAME.MAX_SCALE,
-        Math.max(0.5, (window.innerHeight - DESKTOP_FRAME.VERTICAL_PADDING) / DESKTOP_FRAME.HEIGHT)
+        Math.max(0.5, (window.innerHeight - DESKTOP_FRAME.VERTICAL_PADDING) / totalFrameHeight)
       );
       root.style.setProperty('--frame-scale', scale.toFixed(4));
     };

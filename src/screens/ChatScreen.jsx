@@ -58,7 +58,7 @@ export function ChatScreen({ messages, userName, onSendMessage, onRequireAuth })
           </span>
           <div className="min-w-0">
             <p className="text-sm font-bold text-ink truncate">
-              {`${siteData.brand.name} · Admin`}
+              {`${siteData.brand.name} · Local Guide`}
             </p>
             <p className="text-xs text-ink-muted truncate">{siteData.contact.email}</p>
           </div>
@@ -80,25 +80,22 @@ export function ChatScreen({ messages, userName, onSendMessage, onRequireAuth })
               className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
             >
               <div
-                className={`max-w-[85%] rounded-card px-4 py-3 shadow-card space-y-1 ${
-                  isUser
-                    ? 'rounded-br-md bg-primary text-on-primary'
-                    : 'rounded-bl-md bg-surface border border-border text-ink'
-                }`}
+                className={`max-w-[85%] rounded-card px-4 py-3 shadow-card space-y-1 ${isUser
+                  ? 'rounded-br-md bg-primary text-on-primary'
+                  : 'rounded-bl-md bg-surface border border-border text-ink'
+                  }`}
               >
                 <div className="flex items-center justify-between gap-3">
                   <span
-                    className={`text-[10px] font-semibold uppercase tracking-wide ${
-                      isUser ? 'text-on-primary/75' : 'text-primary'
-                    }`}
+                    className={`text-[10px] font-semibold uppercase tracking-wide ${isUser ? 'text-on-primary/75' : 'text-primary'
+                      }`}
                   >
-                    {isUser ? userName : 'Admin'}
+                    {isUser ? userName : 'Guide (Preview)'}
                   </span>
                   {msg.time && (
                     <span
-                      className={`text-[10px] ${
-                        isUser ? 'text-on-primary/70' : 'text-ink-muted'
-                      }`}
+                      className={`text-[10px] ${isUser ? 'text-on-primary/70' : 'text-ink-muted'
+                        }`}
                     >
                       {msg.time}
                     </span>
@@ -132,9 +129,9 @@ export function ChatScreen({ messages, userName, onSendMessage, onRequireAuth })
           ))}
         </div>
 
-        <div className="px-4 pb-3">
-          <Card padding="p-2">
-            <form onSubmit={handleSubmit} className="flex items-center gap-2">
+        <div className="px-3 pb-3">
+          <Card padding="px-1.5 py-1">
+            <form onSubmit={handleSubmit} className="flex items-center gap-1.5">
               <input
                 ref={inputRef}
                 type="text"
@@ -148,13 +145,13 @@ export function ChatScreen({ messages, userName, onSendMessage, onRequireAuth })
                 onClick={handleInputActivate}
                 placeholder="Message Admin..."
                 aria-label="Message Admin"
-                className="flex-1 min-w-0 min-h-[44px] rounded-full bg-transparent px-3.5 text-sm text-ink placeholder:text-ink-muted cursor-text"
+                className="flex-1 min-w-0 h-9 rounded-full bg-transparent px-3 text-sm text-ink placeholder:text-ink-muted cursor-text"
               />
               <button
                 type="submit"
                 disabled={!draft.trim()}
                 aria-label="Send message"
-                className="min-w-[44px] min-h-[44px] rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-dark disabled:opacity-45 transition-colors shrink-0"
+                className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-dark disabled:opacity-45 transition-colors shrink-0"
               >
                 <Send className="w-4 h-4" aria-hidden="true" />
               </button>

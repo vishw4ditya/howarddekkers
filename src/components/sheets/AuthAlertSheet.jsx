@@ -12,8 +12,8 @@ export function AuthAlertSheet({
 }) {
   const detailText =
     reason === 'form'
-      ? 'Hi! Please log in or create an account before filling out a form.'
-      : 'Hi! Please log in or create an account to watch this video.';
+      ? 'Hi! Please log in or create a local profile before preparing a form request.'
+      : 'Hi! Please log in or create a local profile to watch this video.';
 
   return (
     <BottomSheet

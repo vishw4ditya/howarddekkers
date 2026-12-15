@@ -1,19 +1,28 @@
 import { useState } from 'react';
 import { siteData } from '../../data/siteData';
 import { Button } from './Button';
+import { FormField } from './FormField';
 
 const INITIAL_VALUES = {
   firstName: '',
   lastName: '',
   email: '',
   mobile: '',
+  preferredMethod: siteData.contactForm.preferredMethods[0],
+  preferredTime: siteData.contactForm.preferredTimes[0],
   message: '',
   consent: false,
 };
 
-// Shared website contact form used in both ContactFormSheet and ChatScreen ("Let's talk").
-export function ContactForm({ onSubmit, idPrefix = 'contact' }) {
-  const [values, setValues] = useState(INITIAL_VALUES);
+// Shared contact & Zoom request form with preferred method/time and transparent local-preview behavior.
+export function ContactForm({
+  onSubmit,
+  idPrefix = 'contact',
+  showBookingPreferences = true,
+  submitLabel,
+  initialMessage = '',
+}) {
+  const [values, setValues] = useState({ ...INITIAL_VALUES, message: initialMessage });
   const [errors, setErrors] = useState({});
 
   const fields = siteData.contactForm.fields;
@@ -57,6 +66,8 @@ export function ContactForm({ onSubmit, idPrefix = 'contact' }) {
       lastName: values.lastName.trim(),
       email: values.email.trim(),
       mobile: values.mobile.trim(),
+      preferredMethod: values.preferredMethod,
+      preferredTime: values.preferredTime,
       message: values.message.trim(),
       consent: values.consent,
     });
@@ -64,124 +75,96 @@ export function ContactForm({ onSubmit, idPrefix = 'contact' }) {
     setErrors({});
   };
 
-  const inputBaseClass =
-    'w-full min-h-[44px] rounded-2xl border bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors';
-
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
       <div className="grid grid-cols-1 tablet:grid-cols-2 gap-3">
-        <div>
-          <label
-            htmlFor={`${idPrefix}-firstName`}
-            className="block text-xs font-medium text-ink mb-1"
+        <FormField
+          id={`${idPrefix}-firstName`}
+          label={fields.firstName}
+          type="text"
+          autoComplete="given-name"
+          value={values.firstName}
+          onChange={(e) => handleChange('firstName', e.target.value)}
+          placeholder={fields.firstName}
+          error={errors.firstName}
+        />
+
+        <FormField
+          id={`${idPrefix}-lastName`}
+          label={fields.lastName}
+          type="text"
+          autoComplete="family-name"
+          value={values.lastName}
+          onChange={(e) => handleChange('lastName', e.target.value)}
+          placeholder={fields.lastName}
+          error={errors.lastName}
+        />
+      </div>
+
+      <FormField
+        id={`${idPrefix}-email`}
+        label={fields.email}
+        type="email"
+        autoComplete="email"
+        value={values.email}
+        onChange={(e) => handleChange('email', e.target.value)}
+        placeholder={fields.email}
+        error={errors.email}
+      />
+
+      <FormField
+        id={`${idPrefix}-mobile`}
+        label={fields.mobile}
+        type="tel"
+        autoComplete="tel"
+        value={values.mobile}
+        onChange={(e) => handleChange('mobile', e.target.value)}
+        placeholder={fields.mobile}
+        error={errors.mobile}
+      />
+
+      {showBookingPreferences && (
+        <div className="grid grid-cols-1 tablet:grid-cols-2 gap-3">
+          <FormField
+            id={`${idPrefix}-method`}
+            as="select"
+            label={fields.preferredMethod}
+            value={values.preferredMethod}
+            onChange={(e) => handleChange('preferredMethod', e.target.value)}
           >
-            {fields.firstName}
-          </label>
-          <input
-            id={`${idPrefix}-firstName`}
-            type="text"
-            autoComplete="given-name"
-            value={values.firstName}
-            onChange={(e) => handleChange('firstName', e.target.value)}
-            placeholder={fields.firstName}
-            aria-invalid={Boolean(errors.firstName)}
-            className={`${inputBaseClass} ${errors.firstName ? 'border-danger' : 'border-border'}`}
-          />
-          {errors.firstName && (
-            <p role="alert" className="mt-1 text-xs text-danger">
-              {errors.firstName}
-            </p>
-          )}
-        </div>
+            {siteData.contactForm.preferredMethods.map((method) => (
+              <option key={method} value={method}>
+                {method}
+              </option>
+            ))}
+          </FormField>
 
-        <div>
-          <label
-            htmlFor={`${idPrefix}-lastName`}
-            className="block text-xs font-medium text-ink mb-1"
+          <FormField
+            id={`${idPrefix}-time`}
+            as="select"
+            label={fields.preferredTime}
+            value={values.preferredTime}
+            onChange={(e) => handleChange('preferredTime', e.target.value)}
           >
-            {fields.lastName}
-          </label>
-          <input
-            id={`${idPrefix}-lastName`}
-            type="text"
-            autoComplete="family-name"
-            value={values.lastName}
-            onChange={(e) => handleChange('lastName', e.target.value)}
-            placeholder={fields.lastName}
-            aria-invalid={Boolean(errors.lastName)}
-            className={`${inputBaseClass} ${errors.lastName ? 'border-danger' : 'border-border'}`}
-          />
-          {errors.lastName && (
-            <p role="alert" className="mt-1 text-xs text-danger">
-              {errors.lastName}
-            </p>
-          )}
+            {siteData.contactForm.preferredTimes.map((slot) => (
+              <option key={slot} value={slot}>
+                {slot}
+              </option>
+            ))}
+          </FormField>
         </div>
-      </div>
+      )}
 
-      <div>
-        <label htmlFor={`${idPrefix}-email`} className="block text-xs font-medium text-ink mb-1">
-          {fields.email}
-        </label>
-        <input
-          id={`${idPrefix}-email`}
-          type="email"
-          autoComplete="email"
-          value={values.email}
-          onChange={(e) => handleChange('email', e.target.value)}
-          placeholder={fields.email}
-          aria-invalid={Boolean(errors.email)}
-          className={`${inputBaseClass} ${errors.email ? 'border-danger' : 'border-border'}`}
-        />
-        {errors.email && (
-          <p role="alert" className="mt-1 text-xs text-danger">
-            {errors.email}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor={`${idPrefix}-mobile`} className="block text-xs font-medium text-ink mb-1">
-          {fields.mobile}
-        </label>
-        <input
-          id={`${idPrefix}-mobile`}
-          type="tel"
-          autoComplete="tel"
-          value={values.mobile}
-          onChange={(e) => handleChange('mobile', e.target.value)}
-          placeholder={fields.mobile}
-          aria-invalid={Boolean(errors.mobile)}
-          className={`${inputBaseClass} ${errors.mobile ? 'border-danger' : 'border-border'}`}
-        />
-        {errors.mobile && (
-          <p role="alert" className="mt-1 text-xs text-danger">
-            {errors.mobile}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor={`${idPrefix}-message`} className="block text-xs font-medium text-ink mb-1">
-          {fields.message}
-        </label>
-        <textarea
-          id={`${idPrefix}-message`}
-          rows={3}
-          value={values.message}
-          onChange={(e) => handleChange('message', e.target.value)}
-          placeholder={fields.message}
-          aria-invalid={Boolean(errors.message)}
-          className={`w-full rounded-2xl border bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors resize-none ${
-            errors.message ? 'border-danger' : 'border-border'
-          }`}
-        />
-        {errors.message && (
-          <p role="alert" className="mt-1 text-xs text-danger">
-            {errors.message}
-          </p>
-        )}
-      </div>
+      <FormField
+        id={`${idPrefix}-message`}
+        as="textarea"
+        rows={3}
+        label={fields.message}
+        value={values.message}
+        onChange={(e) => handleChange('message', e.target.value)}
+        placeholder={fields.message}
+        error={errors.message}
+      />
 
       <div>
         <label className="flex items-start gap-2.5 cursor-pointer py-1">
@@ -202,7 +185,7 @@ export function ContactForm({ onSubmit, idPrefix = 'contact' }) {
       </div>
 
       <Button type="submit" fullWidth>
-        {siteData.contactForm.submitLabel}
+        {submitLabel || siteData.contactForm.submitLabel}
       </Button>
     </form>
   );

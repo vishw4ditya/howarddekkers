@@ -1,5 +1,6 @@
 import {
   Bookmark,
+  Calculator,
   ChevronRight,
   GraduationCap,
   Mail,
@@ -16,6 +17,7 @@ import { Card } from '../components/ui/Card';
 import { Carousel } from '../components/ui/Carousel';
 import { Chip } from '../components/ui/Chip';
 import { LazyImage } from '../components/ui/LazyImage';
+import { SectionHeader } from '../components/ui/SectionHeader';
 
 function getDayWish() {
   const hour = new Date().getHours();
@@ -38,7 +40,7 @@ export function HomeScreen({
   const firstName = String(guestName || '').trim().split(/\s+/)[0] || 'Michael';
 
   const shortcuts = [
-    { id: 'program', label: 'Program', icon: GraduationCap, onClick: () => onNavigate(ROUTES.PROGRAM) },
+    { id: 'program', label: 'Program', icon: GraduationCap, onClick: () => onNavigate(ROUTES.PROGRAMS) },
     { id: 'webinar', label: 'Free Webinar', icon: PlaySquare, onClick: () => onNavigate(ROUTES.WEBINAR) },
     { id: 'testimonials', label: 'Testimonials', icon: Quote, onClick: () => onNavigate(ROUTES.TESTIMONIALS) },
     { id: 'zoom', label: 'Zoom Call', icon: Video, onClick: onOpenZoomSheet },
@@ -76,7 +78,7 @@ export function HomeScreen({
             height={420}
             eager
             containerClassName="w-full h-full"
-            className="object-top"
+            className="object-[50%_20%] scale-[1.08] translate-x-[5%] -translate-y-[4.5%]"
           />
           <div
             aria-hidden="true"
@@ -198,10 +200,13 @@ export function HomeScreen({
         </section>
 
         {/* 5. Course 2-Card Carousel */}
-        <section aria-labelledby="section-course">
-          <h2 id="section-course" className="text-base font-bold text-ink mb-2.5 px-0.5">
-            Course
-          </h2>
+        <section aria-labelledby="section-course" className="space-y-2.5">
+          <SectionHeader
+            id="section-course"
+            title="Course"
+            actionLabel="Programs"
+            onAction={() => onNavigate(ROUTES.PROGRAMS)}
+          />
           <Carousel
             ariaLabel="Courses"
             items={siteData.home.courses}
@@ -213,18 +218,22 @@ export function HomeScreen({
                 onClick={() =>
                   onNavigate(course.route === 'webinar' ? ROUTES.WEBINAR : ROUTES.PROGRAM)
                 }
-                className="w-full rounded-card overflow-hidden bg-surface shadow-card border border-border/60 flex flex-col text-left group hover:border-primary/40 transition-colors"
+                className="relative w-full h-[176px] rounded-card overflow-hidden bg-ink text-left block shadow-card group"
               >
                 <LazyImage
                   src={course.image}
                   alt={course.imageAlt}
                   width={320}
                   height={200}
-                  containerClassName="w-full h-[104px]"
+                  containerClassName="w-full h-full"
                   className="group-hover:scale-[1.03] transition-transform duration-300"
                 />
-                <div className="w-full bg-primary text-on-primary px-2.5 py-3 min-h-[78px] flex items-center justify-center text-center">
-                  <span className="text-xs font-semibold leading-snug line-clamp-3">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/45 to-transparent"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-3">
+                  <span className="text-xs font-semibold text-on-primary leading-snug line-clamp-3 drop-shadow-sm">
                     {course.title}
                   </span>
                 </div>
@@ -281,7 +290,34 @@ export function HomeScreen({
           </div>
         </section>
 
-        {/* 7. Schedule Zoom Call Card */}
+        {/* 7. Financial Freedom Planner Card */}
+        <section aria-labelledby="section-planner">
+          <h2 id="section-planner" className="text-base font-bold text-ink mb-2.5 px-0.5">
+            Planner
+          </h2>
+          <Card className="flex items-center justify-between gap-3">
+            <div className="flex items-start gap-3 min-w-0">
+              <span className="w-10 h-10 rounded-xl bg-bg border border-border text-primary flex items-center justify-center shrink-0">
+                <Calculator className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 space-y-0.5">
+                <h3 className="text-sm font-bold text-ink">Financial Freedom Planner</h3>
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  Educational target estimator based on your expenses and timeline.
+                </p>
+              </div>
+            </div>
+            <Button
+              variant="outline"
+              className="!px-3.5 !text-xs shrink-0"
+              onClick={() => onNavigate(ROUTES.PLANNER)}
+            >
+              Open
+            </Button>
+          </Card>
+        </section>
+
+        {/* 8. Schedule Zoom Call Card */}
         <section aria-labelledby="section-schedule">
           <h2 id="section-schedule" className="text-base font-bold text-ink mb-2.5 px-0.5">
             Schedule
@@ -296,7 +332,7 @@ export function HomeScreen({
               </p>
             </div>
             <Button fullWidth onClick={onOpenZoomSheet}>
-              {siteData.contact.zoomCard.ctaLabel}
+              Request a Zoom Call
             </Button>
           </Card>
         </section>

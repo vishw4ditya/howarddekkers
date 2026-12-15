@@ -28,7 +28,7 @@ export function ProfileScreen({
             <div className="min-w-0">
               <h2 className="text-lg font-bold text-ink">Guest</h2>
               <p className="text-xs text-ink-muted">
-                Log in or register to watch videos and submit forms.
+                Start a local session to watch videos and prepare request forms.
               </p>
             </div>
           </div>
@@ -64,7 +64,7 @@ export function ProfileScreen({
           />
           <div className="min-w-0">
             <h2 className="text-lg font-bold text-ink truncate">{fullName}</h2>
-            <p className="text-xs font-medium text-primary">Signed in</p>
+            <p className="text-xs font-medium text-primary">Local preview session</p>
           </div>
         </div>
 

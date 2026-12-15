@@ -3,6 +3,7 @@ import { Eye, EyeOff, LogIn } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
+import { FormField } from '../components/ui/FormField';
 
 // Local-state login screen for authenticating before watching videos or submitting forms.
 export function LoginScreen({ defaultEmail = '', onLogin, onGoRegister }) {
@@ -36,9 +37,6 @@ export function LoginScreen({ defaultEmail = '', onLogin, onGoRegister }) {
     onLogin({ email: email.trim() });
   };
 
-  const inputBase =
-    'w-full min-h-[44px] rounded-2xl border bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors';
-
   return (
     <div className="animate-screen-in px-4 pt-6 space-y-5 max-w-md mx-auto">
       <div className="flex flex-col items-center text-center space-y-2">
@@ -57,71 +55,52 @@ export function LoginScreen({ defaultEmail = '', onLogin, onGoRegister }) {
         <div>
           <h2 className="text-xl font-bold text-ink">Welcome back</h2>
           <p className="text-xs text-ink-muted mt-0.5">
-            Log in to watch videos and submit requests.
+            Start a local session to watch videos and prepare requests.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
-          <div>
-            <label htmlFor="login-email" className="block text-xs font-medium text-ink mb-1">
-              Email
-            </label>
-            <input
-              id="login-email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
-              }}
-              placeholder="Email"
-              aria-invalid={Boolean(errors.email)}
-              className={`${inputBase} ${errors.email ? 'border-danger' : 'border-border'}`}
-            />
-            {errors.email && (
-              <p role="alert" className="mt-1 text-xs text-danger">
-                {errors.email}
-              </p>
-            )}
-          </div>
+          <FormField
+            id="login-email"
+            label="Email"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+            }}
+            placeholder="Email"
+            error={errors.email}
+          />
 
-          <div>
-            <label htmlFor="login-password" className="block text-xs font-medium text-ink mb-1">
-              Password
-            </label>
-            <div className="relative">
-              <input
-                id="login-password"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => {
-                  setPassword(e.target.value);
-                  if (errors.password) setErrors((prev) => ({ ...prev, password: undefined }));
-                }}
-                placeholder="Password"
-                aria-invalid={Boolean(errors.password)}
-                className={`${inputBase} pr-11 ${errors.password ? 'border-danger' : 'border-border'}`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-ink-muted hover:text-ink"
-              >
-                {showPassword ? (
-                  <EyeOff className="w-4 h-4" aria-hidden="true" />
-                ) : (
-                  <Eye className="w-4 h-4" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-            {errors.password && (
-              <p role="alert" className="mt-1 text-xs text-danger">
-                {errors.password}
-              </p>
-            )}
+          <div className="relative">
+            <FormField
+              id="login-password"
+              label="Password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                if (errors.password) setErrors((prev) => ({ ...prev, password: undefined }));
+              }}
+              placeholder="Password"
+              error={errors.password}
+              className="pr-11"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-1 top-[26px] min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center text-ink-muted hover:text-ink"
+            >
+              {showPassword ? (
+                <EyeOff className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Eye className="w-4 h-4" aria-hidden="true" />
+              )}
+            </button>
           </div>
 
           <Button type="submit" fullWidth>

@@ -12,13 +12,16 @@ import { VideoSheet } from './components/sheets/VideoSheet';
 import { AboutScreen } from './screens/AboutScreen';
 import { ChatScreen } from './screens/ChatScreen';
 import { ContactScreen } from './screens/ContactScreen';
+import { FaqScreen } from './screens/FaqScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { LoginScreen } from './screens/LoginScreen';
 import { MenuScreen } from './screens/MenuScreen';
 import { NotificationsScreen } from './screens/NotificationsScreen';
+import { PlannerScreen } from './screens/PlannerScreen';
 import { PodcastsScreen } from './screens/PodcastsScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { ProgramScreen } from './screens/ProgramScreen';
+import { ProgramsScreen } from './screens/ProgramsScreen';
 import { RegisterScreen } from './screens/RegisterScreen';
 import { SplashScreen } from './screens/SplashScreen';
 import { TestimonialsScreen } from './screens/TestimonialsScreen';
@@ -74,6 +77,7 @@ export default function App() {
 
   // Sheet states
   const [contactSheetTitle, setContactSheetTitle] = useState(null);
+  const [contactSheetInitialMessage, setContactSheetInitialMessage] = useState('');
   const [callSheetOpen, setCallSheetOpen] = useState(false);
   const [activeVideo, setActiveVideo] = useState(null);
   const [authAlertReason, setAuthAlertReason] = useState(null);
@@ -133,18 +137,18 @@ export default function App() {
           id: `req-${requestId}`,
           sender: 'user',
           text: data.message,
-          meta: `${data.firstName} ${data.lastName} · ${data.email} · ${data.mobile}`,
+          meta: `${data.firstName} ${data.lastName} · ${data.email} · ${data.mobile} · ${data.preferredMethod} (${data.preferredTime})`,
           time,
         },
         {
           id: `reply-${requestId}`,
           sender: 'admin',
-          text: `Thank you, ${data.firstName}. Your request has been received. You can also reach Howard at ${siteData.contact.email} or ${siteData.contact.phone}.`,
+          text: `Local summary prepared for ${data.firstName}. This preview does not send automatically—use Send via Email App or call ${siteData.contact.phone} to reach Howard.`,
           time,
         },
       ]);
       showToast({
-        message: 'Your request has been saved.',
+        message: 'Request summary prepared locally.',
         variant: 'success',
       });
     },
@@ -205,8 +209,11 @@ export default function App() {
   );
 
   const openContactSheet = useCallback(
-    (title) => {
-      requireAuth(() => setContactSheetTitle(title), 'form');
+    (title, initialMessage = '') => {
+      requireAuth(() => {
+        setContactSheetInitialMessage(initialMessage);
+        setContactSheetTitle(title);
+      }, 'form');
     },
     [requireAuth]
   );
@@ -240,7 +247,7 @@ export default function App() {
         email: email || prev.email,
       }));
       setIsAuthenticated(true);
-      showToast({ message: 'Signed in successfully.', variant: 'success' });
+      showToast({ message: 'Signed in for this local session.', variant: 'success' });
       completeAuthRedirect();
     },
     [completeAuthRedirect, showToast]
@@ -250,7 +257,7 @@ export default function App() {
     ({ firstName, lastName, email, mobile }) => {
       setUserProfile({ firstName, lastName, email, mobile });
       setIsAuthenticated(true);
-      showToast({ message: 'Account created. You are now signed in.', variant: 'success' });
+      showToast({ message: 'Local profile active for this session.', variant: 'success' });
       completeAuthRedirect();
     },
     [completeAuthRedirect, showToast]
@@ -299,7 +306,20 @@ export default function App() {
       case ROUTES.PROGRAM:
         return (
           <ProgramScreen
-            onOpenContactSheet={() => openContactSheet(siteData.program.ctaLabel)}
+            onOpenContactSheet={() => openContactSheet(siteData.program.contactCtaLabel)}
+            onNavigate={navigate}
+          />
+        );
+      case ROUTES.PROGRAMS:
+        return (
+          <ProgramsScreen
+            onNavigate={navigate}
+            onAskAboutProgram={(prog) =>
+              openContactSheet(
+                `Ask about ${prog.title}`,
+                `I would like to ask about the "${prog.title}" educational program idea (Coming soon).`
+              )
+            }
           />
         );
       case ROUTES.WEBINAR:
@@ -311,7 +331,19 @@ export default function App() {
           />
         );
       case ROUTES.TESTIMONIALS:
-        return <TestimonialsScreen onRequireAuth={() => requireAuth(null, 'watch')} />;
+        return (
+          <TestimonialsScreen
+            onRequireAuth={() => requireAuth(null, 'watch')}
+            onNavigate={navigate}
+            onOpenContactSheet={() => openContactSheet(siteData.program.contactCtaLabel)}
+          />
+        );
+      case ROUTES.PLANNER:
+        return (
+          <PlannerScreen
+            onOpenContactSheet={() => openContactSheet(siteData.program.contactCtaLabel)}
+          />
+        );
       case ROUTES.PODCASTS:
         return <PodcastsScreen onOpenVideoSheet={openVideoSheet} />;
       case ROUTES.CONTACT:
@@ -333,6 +365,8 @@ export default function App() {
         );
       case ROUTES.MENU:
         return <MenuScreen onNavigate={navigate} />;
+      case ROUTES.FAQS:
+        return <FaqScreen />;
       case ROUTES.NOTIFICATIONS:
         return (
           <NotificationsScreen
@@ -408,7 +442,11 @@ export default function App() {
       <ContactFormSheet
         isOpen={Boolean(contactSheetTitle)}
         title={contactSheetTitle}
-        onClose={() => setContactSheetTitle(null)}
+        initialMessage={contactSheetInitialMessage}
+        onClose={() => {
+          setContactSheetTitle(null);
+          setContactSheetInitialMessage('');
+        }}
         onSubmit={handleFormSubmit}
       />
 

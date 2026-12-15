@@ -1,19 +1,14 @@
-import { useState } from 'react';
-import { Check, ChevronDown, Quote } from 'lucide-react';
+import { BookOpen, Calculator, CheckCircle2, PlaySquare, Quote } from 'lucide-react';
+import { ROUTES } from '../config';
 import { siteData } from '../data/siteData';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { LazyImage } from '../components/ui/LazyImage';
+import { SectionHeader } from '../components/ui/SectionHeader';
 
-// Program screen with 9 interactive checklist/accordion items, "Find out more!" CTA, and quote card.
-export function ProgramScreen({ onOpenContactSheet }) {
+// Program screen: overview, who it's for, 3-module outline of all 9 verbatim topics, FAQ, and next steps.
+export function ProgramScreen({ onOpenContactSheet, onNavigate }) {
   const { program } = siteData;
-  const [checkedItems, setCheckedItems] = useState({});
-  const [expandedIndex, setExpandedIndex] = useState(0);
-
-  const toggleCheck = (index) => {
-    setCheckedItems((prev) => ({ ...prev, [index]: !prev[index] }));
-  };
 
   return (
     <div className="animate-screen-in px-4 pt-4 space-y-4 max-w-4xl mx-auto">
@@ -26,67 +21,84 @@ export function ProgramScreen({ onOpenContactSheet }) {
           eager
           containerClassName="w-full aspect-[5/4]"
         />
-        <div className="p-5 space-y-2">
+        <div className="p-5 space-y-2.5">
           <h2 className="text-xl font-bold text-ink">{program.title}</h2>
-          <p className="text-sm font-medium text-primary">{program.subtitle}</p>
+          <p className="text-sm font-semibold text-primary">{program.subtitle}</p>
+          <p className="text-xs text-ink-muted leading-relaxed">{program.whoItIsFor}</p>
+          <p className="text-xs text-ink-muted leading-relaxed">{program.formatNote}</p>
         </div>
       </Card>
 
-      <Card padding="p-4" className="space-y-2.5">
-        {program.points.map((point, index) => {
-          const isChecked = Boolean(checkedItems[index]);
-          const isExpanded = expandedIndex === index;
-          return (
-            <div
-              key={index}
-              className="rounded-2xl border border-border bg-bg/60 overflow-hidden"
-            >
-              <div className="flex items-start gap-2.5 p-3">
-                <button
-                  type="button"
-                  role="checkbox"
-                  aria-checked={isChecked}
-                  aria-label={`Mark point ${index + 1}`}
-                  onClick={() => toggleCheck(index)}
-                  className={`mt-0.5 min-w-[28px] min-h-[28px] rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
-                    isChecked
-                      ? 'bg-primary border-primary text-on-primary'
-                      : 'bg-surface border-border text-transparent'
-                  }`}
-                >
-                  <Check className="w-4 h-4" aria-hidden="true" />
-                </button>
+      <section aria-labelledby="program-outline-heading" className="space-y-2.5">
+        <SectionHeader
+          id="program-outline-heading"
+          title="Program Outline"
+          subtitle="Core topics covered in the program"
+        />
 
-                <button
-                  type="button"
-                  aria-expanded={isExpanded}
-                  onClick={() => setExpandedIndex(isExpanded ? -1 : index)}
-                  className="flex-1 text-left flex items-start justify-between gap-2 min-h-[28px]"
-                >
-                  <span
-                    className={`text-sm leading-relaxed ${
-                      isExpanded ? 'font-semibold text-ink' : 'font-medium text-ink'
-                    }`}
-                  >
-                    {point}
-                  </span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-ink-muted shrink-0 mt-1 transition-transform ${
-                      isExpanded ? 'rotate-180 text-primary' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
-            </div>
-          );
-        })}
+        <div className="space-y-3">
+          {program.modules.map((mod) => (
+            <Card key={mod.id} padding="p-4" className="space-y-2.5">
+              <h3 className="text-sm font-bold text-primary">{mod.title}</h3>
+              <ul className="space-y-2">
+                {mod.topics.map((topic, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <CheckCircle2
+                      className="w-4 h-4 text-primary shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span className="text-xs text-ink leading-relaxed">{topic}</span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          ))}
+        </div>
+      </section>
 
-        <div className="pt-2">
-          <Button fullWidth onClick={onOpenContactSheet}>
-            {program.ctaLabel}
+      <Card className="space-y-3">
+        <div className="space-y-1">
+          <h3 className="text-base font-bold text-ink">Next Steps</h3>
+          <p className="text-xs text-ink-muted leading-relaxed">
+            Pricing and enrollment schedules are not listed publicly. Reach out directly or preview the free training first.
+          </p>
+        </div>
+
+        <Button fullWidth onClick={onOpenContactSheet}>
+          {program.contactCtaLabel}
+        </Button>
+
+        <div className="grid grid-cols-2 gap-2.5">
+          <Button
+            variant="outline"
+            fullWidth
+            className="!px-2.5 !text-xs"
+            onClick={() => onNavigate(ROUTES.WEBINAR)}
+          >
+            <PlaySquare className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Free Webinar</span>
+          </Button>
+
+          <Button
+            variant="secondary"
+            fullWidth
+            className="!px-2.5 !text-xs"
+            onClick={() => onNavigate(ROUTES.PLANNER)}
+          >
+            <Calculator className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Freedom Planner</span>
           </Button>
         </div>
+
+        <Button
+          variant="ghost"
+          fullWidth
+          className="!min-h-[40px] !text-xs text-primary"
+          onClick={() => onNavigate(ROUTES.PROGRAMS)}
+        >
+          <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>Explore Proposed Program Ideas</span>
+        </Button>
       </Card>
 
       {/* Verbatim Quote Card */}

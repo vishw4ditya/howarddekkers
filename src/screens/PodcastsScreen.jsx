@@ -4,6 +4,7 @@ import { siteData } from '../data/siteData';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Chip } from '../components/ui/Chip';
+import { SectionHeader } from '../components/ui/SectionHeader';
 
 // Podcasts (Interviews & Collaborations) screen with live search across title, host, and show.
 export function PodcastsScreen({ onOpenVideoSheet }) {
@@ -22,6 +23,11 @@ export function PodcastsScreen({ onOpenVideoSheet }) {
 
   return (
     <div className="animate-screen-in px-4 pt-4 space-y-4 max-w-5xl mx-auto">
+      <SectionHeader
+        title="Interviews & Collaborations"
+        subtitle={`Showing ${filtered.length} of ${siteData.podcasts.length} episodes`}
+      />
+
       <div className="relative">
         <Search
           className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -66,11 +72,10 @@ export function PodcastsScreen({ onOpenVideoSheet }) {
                 <p className="text-xs font-medium text-ink-muted">{podcast.host}</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 pt-1">
+              <div className="flex items-center gap-2 pt-1">
                 <Button
-                  fullWidth
                   aria-label={`Watch ${podcast.title}`}
-                  className="!min-h-[40px] !py-1.5 !px-2 !text-[11px] text-center leading-tight"
+                  className="!min-h-[34px] !py-1 !px-3.5 !text-[11px] !gap-1 leading-tight"
                   onClick={() => onOpenVideoSheet(podcast)}
                 >
                   <Play className="w-3 h-3 fill-current shrink-0" aria-hidden="true" />
@@ -82,7 +87,7 @@ export function PodcastsScreen({ onOpenVideoSheet }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Follow ${podcast.host}`}
-                  className="min-h-[40px] w-full min-w-0 px-2 py-1.5 rounded-full border border-border text-ink font-semibold text-[11px] inline-flex items-center justify-center gap-1 text-center leading-tight hover:bg-surface-muted/70 transition-colors"
+                  className="min-h-[34px] px-3.5 py-1 rounded-full border border-border text-ink font-semibold text-[11px] inline-flex items-center justify-center gap-1 leading-tight hover:bg-surface-muted/70 transition-colors"
                 >
                   <span>Follow</span>
                   <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />

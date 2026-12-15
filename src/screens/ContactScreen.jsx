@@ -66,7 +66,7 @@ export function ContactScreen({
             </p>
           </div>
           <Button fullWidth onClick={onOpenZoomSheet}>
-            {contact.zoomCard.ctaLabel}
+            Request a Zoom Call
           </Button>
         </Card>
 

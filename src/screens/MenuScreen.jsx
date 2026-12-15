@@ -1,8 +1,10 @@
 import {
+  BookOpen,
+  Calculator,
   ChevronRight,
   Contact,
   ExternalLink,
-  GraduationCap,
+  HelpCircle,
   PlaySquare,
   Quote,
   Scale,
@@ -16,17 +18,15 @@ import { Card } from '../components/ui/Card';
 export function MenuScreen({ onNavigate }) {
   const items = [
     { label: 'About Howard', route: ROUTES.ABOUT, icon: User },
-    {
-      label: 'Resources — The Financial Freedom is Within Your Reach Program',
-      route: ROUTES.PROGRAM,
-      icon: GraduationCap,
-    },
+    { label: 'Programs — Proposed Ideas', route: ROUTES.PROGRAMS, icon: BookOpen },
     {
       label: 'Resources — Free Webinar',
       route: ROUTES.WEBINAR,
       icon: PlaySquare,
     },
+    { label: 'Financial Freedom Planner', route: ROUTES.PLANNER, icon: Calculator },
     { label: 'Testimonials', route: ROUTES.TESTIMONIALS, icon: Quote },
+    { label: 'FAQs', route: ROUTES.FAQS, icon: HelpCircle },
     { label: 'Contact', route: ROUTES.CONTACT, icon: Contact },
   ];
 

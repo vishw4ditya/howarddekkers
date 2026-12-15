@@ -5,6 +5,7 @@ export const ROUTES = {
   HOME: 'home',
   ABOUT: 'about',
   PROGRAM: 'program',
+  PROGRAMS: 'programs',
   WEBINAR: 'webinar',
   TESTIMONIALS: 'testimonials',
   PODCASTS: 'podcasts',
@@ -13,6 +14,8 @@ export const ROUTES = {
   MENU: 'menu',
   NOTIFICATIONS: 'notifications',
   PROFILE: 'profile',
+  PLANNER: 'planner',
+  FAQS: 'faqs',
   LOGIN: 'login',
   REGISTER: 'register',
 };
@@ -22,14 +25,17 @@ export const ROUTE_TITLES = {
   [ROUTES.HOME]: 'Home',
   [ROUTES.ABOUT]: 'About Howard',
   [ROUTES.PROGRAM]: 'Program',
+  [ROUTES.PROGRAMS]: 'Programs',
   [ROUTES.WEBINAR]: 'Free Webinar',
   [ROUTES.TESTIMONIALS]: 'Testimonials',
-  [ROUTES.PODCASTS]: 'Interviews & Collaborations',
+  [ROUTES.PODCASTS]: 'Interviews',
   [ROUTES.CONTACT]: 'Contact',
   [ROUTES.CHAT]: "Let's talk",
   [ROUTES.MENU]: 'Menu',
   [ROUTES.NOTIFICATIONS]: 'Notifications',
   [ROUTES.PROFILE]: 'Profile',
+  [ROUTES.PLANNER]: 'Freedom Planner',
+  [ROUTES.FAQS]: 'FAQs',
   [ROUTES.LOGIN]: 'Log in',
   [ROUTES.REGISTER]: 'Register',
 };
@@ -37,6 +43,7 @@ export const ROUTE_TITLES = {
 export const DESKTOP_FRAME = {
   WIDTH: 390,
   HEIGHT: 844,
+  BEZEL_VERTICAL: 54,
   MAX_SCALE: 0.88,
   VERTICAL_PADDING: 40,
 };
