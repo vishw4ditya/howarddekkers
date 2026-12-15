@@ -12,7 +12,7 @@ const QUICK_TOPICS = [
 ];
 
 // Chat tab: two-way messaging with Admin (Howard Dekkers), bottom-anchored composer, and soft keyboard.
-export function ChatScreen({ messages, userName, onSendMessage }) {
+export function ChatScreen({ messages, userName, onSendMessage, onRequireAuth }) {
   const { isDesktopFrame } = useMediaQuery();
   const [draft, setDraft] = useState('');
   const [keyboardOpen, setKeyboardOpen] = useState(false);
@@ -24,6 +24,7 @@ export function ChatScreen({ messages, userName, onSendMessage }) {
   }, [messages.length, keyboardOpen]);
 
   const sendCurrentDraft = () => {
+    if (onRequireAuth && !onRequireAuth('form')) return;
     if (!draft.trim()) return;
     onSendMessage(draft);
     setDraft('');
@@ -35,7 +36,16 @@ export function ChatScreen({ messages, userName, onSendMessage }) {
   };
 
   const handleInputActivate = () => {
+    if (onRequireAuth && !onRequireAuth('form')) {
+      inputRef.current?.blur();
+      return;
+    }
     setKeyboardOpen(true);
+  };
+
+  const handleTopicClick = (topic) => {
+    if (onRequireAuth && !onRequireAuth('form')) return;
+    onSendMessage(topic);
   };
 
   return (
@@ -114,7 +124,7 @@ export function ChatScreen({ messages, userName, onSendMessage }) {
             <button
               key={topic}
               type="button"
-              onClick={() => onSendMessage(topic)}
+              onClick={() => handleTopicClick(topic)}
               className="shrink-0 min-h-[40px] px-3.5 py-2 rounded-full bg-surface border border-border text-xs font-medium text-primary hover:bg-surface-muted transition-colors"
             >
               {topic}

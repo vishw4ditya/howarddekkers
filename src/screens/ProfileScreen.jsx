@@ -1,14 +1,53 @@
-import { LogOut, Mail, Phone, User } from 'lucide-react';
+import { LogIn, LogOut, Mail, Phone, User, UserPlus } from 'lucide-react';
 import userAvatar from '../assets/user-avatar.jpg';
 import { siteData } from '../data/siteData';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { LazyImage } from '../components/ui/LazyImage';
 
-// Dedicated Profile screen showing only the logged-in user's details and logout action.
-export function ProfileScreen({ userProfile, onEditDetails, onLogout }) {
+// Dedicated Profile screen: shows guest login/register options when signed out, or user details + logout when signed in.
+export function ProfileScreen({
+  isAuthenticated,
+  userProfile,
+  onEditDetails,
+  onLogin,
+  onRegister,
+  onLogout,
+}) {
   const fields = siteData.contactForm.fields;
   const fullName = `${userProfile.firstName} ${userProfile.lastName}`.trim();
+
+  if (!isAuthenticated) {
+    return (
+      <div className="animate-screen-in px-4 pt-4 space-y-4 max-w-3xl mx-auto">
+        <Card className="space-y-4">
+          <div className="flex items-center gap-3.5 pb-3.5 border-b border-border">
+            <span className="w-14 h-14 rounded-full bg-surface-muted text-primary flex items-center justify-center shrink-0">
+              <User className="w-6 h-6" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <h2 className="text-lg font-bold text-ink">Guest</h2>
+              <p className="text-xs text-ink-muted">
+                Log in or register to watch videos and submit forms.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5">
+            <Button variant="outline" fullWidth onClick={onRegister}>
+              <UserPlus className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Register</span>
+            </Button>
+
+            <Button fullWidth onClick={onLogin}>
+              <LogIn className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Log in</span>
+            </Button>
+          </div>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="animate-screen-in px-4 pt-4 space-y-4 max-w-3xl mx-auto">

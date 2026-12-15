@@ -69,20 +69,22 @@ export function PodcastsScreen({ onOpenVideoSheet }) {
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <Button
                   fullWidth
+                  aria-label={`Watch ${podcast.title}`}
                   className="!min-h-[40px] !py-1.5 !px-2 !text-[11px] text-center leading-tight"
                   onClick={() => onOpenVideoSheet(podcast)}
                 >
                   <Play className="w-3 h-3 fill-current shrink-0" aria-hidden="true" />
-                  <span className="truncate">WATCH IT HERE</span>
+                  <span>Watch</span>
                 </Button>
 
                 <a
                   href={podcast.hostUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Follow ${podcast.host}`}
                   className="min-h-[40px] w-full min-w-0 px-2 py-1.5 rounded-full border border-border text-ink font-semibold text-[11px] inline-flex items-center justify-center gap-1 text-center leading-tight hover:bg-surface-muted/70 transition-colors"
                 >
-                  <span className="truncate">{`Follow ${podcast.host}`}</span>
+                  <span>Follow</span>
                   <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
                 </a>
               </div>

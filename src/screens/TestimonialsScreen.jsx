@@ -3,7 +3,7 @@ import { Card } from '../components/ui/Card';
 import { VimeoEmbed } from '../components/ui/VimeoEmbed';
 
 // Testimonials screen with 9 tap-to-load Vimeo student testimonial videos.
-export function TestimonialsScreen() {
+export function TestimonialsScreen({ onRequireAuth }) {
   const { testimonials } = siteData;
 
   return (
@@ -15,7 +15,11 @@ export function TestimonialsScreen() {
       <div className="grid grid-cols-1 tablet:grid-cols-3 gap-4">
         {testimonials.videos.map((video) => (
           <Card key={video.id} padding="p-3" className="space-y-2.5">
-            <VimeoEmbed vimeoId={video.id} title={video.label} />
+            <VimeoEmbed
+              vimeoId={video.id}
+              title={video.label}
+              onRequireAuth={onRequireAuth}
+            />
             <p className="text-sm font-semibold text-ink px-1">{video.label}</p>
           </Card>
         ))}

@@ -9,6 +9,7 @@ export function AppShell({
   headerTitle,
   showHeader,
   showBack = true,
+  isAuthenticated = false,
   guestName = 'Guest',
   showBottomNav,
   activeTab,
@@ -34,6 +35,7 @@ export function AppShell({
             <Header
               title={headerTitle}
               showBack={showBack}
+              isAuthenticated={isAuthenticated}
               guestName={guestName}
               onBack={onBack}
               unreadCount={unreadCount}

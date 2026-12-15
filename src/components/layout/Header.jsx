@@ -1,4 +1,4 @@
-import { ArrowLeft, Bell } from 'lucide-react';
+import { ArrowLeft, Bell, User } from 'lucide-react';
 import userAvatar from '../../assets/user-avatar.jpg';
 import { siteData } from '../../data/siteData';
 
@@ -6,7 +6,8 @@ import { siteData } from '../../data/siteData';
 export function Header({
   title,
   showBack = true,
-  guestName = 'Michael Miller',
+  isAuthenticated = false,
+  guestName = 'Guest',
   onBack,
   unreadCount = 0,
   onOpenNotifications,
@@ -69,16 +70,22 @@ export function Header({
           aria-label={`Profile: ${guestName}`}
           className="min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center hover:bg-on-primary/10 active:scale-95 transition-colors"
         >
-          <span className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-on-primary/40 flex items-center justify-center">
-            <img
-              src={userAvatar}
-              alt={guestName}
-              width={32}
-              height={32}
-              loading="eager"
-              className="w-full h-full object-cover object-top"
-            />
-          </span>
+          {isAuthenticated ? (
+            <span className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-on-primary/40 flex items-center justify-center">
+              <img
+                src={userAvatar}
+                alt={guestName}
+                width={32}
+                height={32}
+                loading="eager"
+                className="w-full h-full object-cover object-top"
+              />
+            </span>
+          ) : (
+            <span className="w-8 h-8 rounded-full bg-on-primary/15 text-on-primary flex items-center justify-center">
+              <User className="w-4 h-4" aria-hidden="true" />
+            </span>
+          )}
         </button>
       </div>
     </header>

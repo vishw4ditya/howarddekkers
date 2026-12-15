@@ -5,7 +5,7 @@ import { Card } from '../components/ui/Card';
 import { VimeoEmbed } from '../components/ui/VimeoEmbed';
 
 // Free Webinar screen with tap-to-load Vimeo player and verbatim webinar text.
-export function WebinarScreen({ onOpenVideoSheet, onOpenContactSheet }) {
+export function WebinarScreen({ onOpenVideoSheet, onOpenContactSheet, onRequireAuth }) {
   const { webinar } = siteData;
 
   return (
@@ -18,6 +18,7 @@ export function WebinarScreen({ onOpenVideoSheet, onOpenContactSheet }) {
           embedUrl={webinar.vimeoEmbedUrl}
           title={webinar.ctaLabel}
           posterImage={webinar.posterImage}
+          onRequireAuth={onRequireAuth}
         />
 
         <p className="text-sm text-ink-muted leading-relaxed">{webinar.description}</p>

@@ -13,6 +13,8 @@ export const ROUTES = {
   MENU: 'menu',
   NOTIFICATIONS: 'notifications',
   PROFILE: 'profile',
+  LOGIN: 'login',
+  REGISTER: 'register',
 };
 
 export const ROUTE_TITLES = {
@@ -28,6 +30,8 @@ export const ROUTE_TITLES = {
   [ROUTES.MENU]: 'Menu',
   [ROUTES.NOTIFICATIONS]: 'Notifications',
   [ROUTES.PROFILE]: 'Profile',
+  [ROUTES.LOGIN]: 'Log in',
+  [ROUTES.REGISTER]: 'Register',
 };
 
 export const DESKTOP_FRAME = {

@@ -9,9 +9,15 @@ export function VimeoEmbed({
   title,
   posterImage,
   autoLoad = false,
+  onRequireAuth,
 }) {
   const [loaded, setLoaded] = useState(autoLoad);
   const src = embedUrl || `https://player.vimeo.com/video/${vimeoId}?autoplay=1`;
+
+  const handleLoad = () => {
+    if (onRequireAuth && !onRequireAuth()) return;
+    setLoaded(true);
+  };
 
   if (loaded) {
     return (
@@ -31,7 +37,7 @@ export function VimeoEmbed({
   return (
     <button
       type="button"
-      onClick={() => setLoaded(true)}
+      onClick={handleLoad}
       aria-label={`Play ${title}`}
       className="group relative w-full aspect-video rounded-2xl overflow-hidden bg-primary-deep text-left block"
     >

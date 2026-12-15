@@ -5,6 +5,7 @@ import { useToast } from './hooks/useToast';
 import { useViewportHeight } from './hooks/useViewportHeight';
 import { AppShell } from './components/layout/AppShell';
 import { ToastContainer } from './components/ui/ToastContainer';
+import { AuthAlertSheet } from './components/sheets/AuthAlertSheet';
 import { CallConfirmSheet } from './components/sheets/CallConfirmSheet';
 import { ContactFormSheet } from './components/sheets/ContactFormSheet';
 import { VideoSheet } from './components/sheets/VideoSheet';
@@ -12,11 +13,13 @@ import { AboutScreen } from './screens/AboutScreen';
 import { ChatScreen } from './screens/ChatScreen';
 import { ContactScreen } from './screens/ContactScreen';
 import { HomeScreen } from './screens/HomeScreen';
+import { LoginScreen } from './screens/LoginScreen';
 import { MenuScreen } from './screens/MenuScreen';
 import { NotificationsScreen } from './screens/NotificationsScreen';
 import { PodcastsScreen } from './screens/PodcastsScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { ProgramScreen } from './screens/ProgramScreen';
+import { RegisterScreen } from './screens/RegisterScreen';
 import { SplashScreen } from './screens/SplashScreen';
 import { TestimonialsScreen } from './screens/TestimonialsScreen';
 import { WebinarScreen } from './screens/WebinarScreen';
@@ -62,19 +65,26 @@ export default function App() {
   const { toasts, showToast, dismissToast } = useToast();
 
   const [history, setHistory] = useState([ROUTES.SPLASH]);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userProfile, setUserProfile] = useState(DEFAULT_USER_PROFILE);
   const [chatMessages, setChatMessages] = useState(INITIAL_CHAT_MESSAGES);
   const [notifications, setNotifications] = useState(siteData.notifications);
   const chatTimersRef = useRef([]);
+  const pendingAuthActionRef = useRef(null);
 
   // Sheet states
   const [contactSheetTitle, setContactSheetTitle] = useState(null);
   const [callSheetOpen, setCallSheetOpen] = useState(false);
   const [activeVideo, setActiveVideo] = useState(null);
+  const [authAlertReason, setAuthAlertReason] = useState(null);
 
-  const guestName = `${userProfile.firstName} ${userProfile.lastName}`.trim();
+  const guestName = isAuthenticated
+    ? `${userProfile.firstName} ${userProfile.lastName}`.trim()
+    : 'Guest';
   const currentRoute = history[history.length - 1];
-  const anySheetOpen = Boolean(contactSheetTitle || callSheetOpen || activeVideo);
+  const anySheetOpen = Boolean(
+    contactSheetTitle || callSheetOpen || activeVideo || authAlertReason
+  );
 
   const unreadCount = useMemo(
     () => notifications.filter((n) => n.unread).length,
@@ -181,9 +191,76 @@ export default function App() {
     [navigate]
   );
 
+  const requireAuth = useCallback(
+    (action, reason = 'watch') => {
+      if (isAuthenticated) {
+        if (typeof action === 'function') action();
+        return true;
+      }
+      pendingAuthActionRef.current = typeof action === 'function' ? action : null;
+      setAuthAlertReason(reason);
+      return false;
+    },
+    [isAuthenticated]
+  );
+
+  const openContactSheet = useCallback(
+    (title) => {
+      requireAuth(() => setContactSheetTitle(title), 'form');
+    },
+    [requireAuth]
+  );
+
+  const openVideoSheet = useCallback(
+    (video) => {
+      requireAuth(() => setActiveVideo(video), 'watch');
+    },
+    [requireAuth]
+  );
+
+  const completeAuthRedirect = useCallback(() => {
+    setHistory((prev) => {
+      const cleaned = prev.filter(
+        (r) => r !== ROUTES.LOGIN && r !== ROUTES.REGISTER && r !== ROUTES.SPLASH
+      );
+      return cleaned.length > 0 ? cleaned : [ROUTES.HOME];
+    });
+    scrollToTop();
+    const pending = pendingAuthActionRef.current;
+    pendingAuthActionRef.current = null;
+    if (pending) {
+      pending();
+    }
+  }, [scrollToTop]);
+
+  const handleLogin = useCallback(
+    ({ email }) => {
+      setUserProfile((prev) => ({
+        ...prev,
+        email: email || prev.email,
+      }));
+      setIsAuthenticated(true);
+      showToast({ message: 'Signed in successfully.', variant: 'success' });
+      completeAuthRedirect();
+    },
+    [completeAuthRedirect, showToast]
+  );
+
+  const handleRegister = useCallback(
+    ({ firstName, lastName, email, mobile }) => {
+      setUserProfile({ firstName, lastName, email, mobile });
+      setIsAuthenticated(true);
+      showToast({ message: 'Account created. You are now signed in.', variant: 'success' });
+      completeAuthRedirect();
+    },
+    [completeAuthRedirect, showToast]
+  );
+
   const handleLogout = useCallback(() => {
     chatTimersRef.current.forEach((t) => clearTimeout(t));
     chatTimersRef.current = [];
+    pendingAuthActionRef.current = null;
+    setIsAuthenticated(false);
     setUserProfile(DEFAULT_USER_PROFILE);
     setChatMessages(INITIAL_CHAT_MESSAGES);
     setHistory([ROUTES.SPLASH]);
@@ -193,7 +270,11 @@ export default function App() {
 
   const showHeader = currentRoute !== ROUTES.SPLASH;
   const showBack = currentRoute !== ROUTES.HOME;
-  const showBottomNav = currentRoute !== ROUTES.SPLASH && !anySheetOpen;
+  const showBottomNav =
+    currentRoute !== ROUTES.SPLASH &&
+    currentRoute !== ROUTES.LOGIN &&
+    currentRoute !== ROUTES.REGISTER &&
+    !anySheetOpen;
 
   const renderScreen = () => {
     switch (currentRoute) {
@@ -204,39 +285,40 @@ export default function App() {
           <HomeScreen
             guestName={guestName}
             onNavigate={navigate}
-            onOpenZoomSheet={() => setContactSheetTitle(siteData.contact.zoomCard.title)}
+            onOpenZoomSheet={() => openContactSheet(siteData.contact.zoomCard.title)}
             onOpenCallSheet={() => setCallSheetOpen(true)}
-            onOpenVideoSheet={(podcast) => setActiveVideo(podcast)}
+            onOpenVideoSheet={openVideoSheet}
           />
         );
       case ROUTES.ABOUT:
         return (
           <AboutScreen
-            onOpenContactSheet={() => setContactSheetTitle(siteData.contactForm.heading)}
+            onOpenContactSheet={() => openContactSheet(siteData.contactForm.heading)}
           />
         );
       case ROUTES.PROGRAM:
         return (
           <ProgramScreen
-            onOpenContactSheet={() => setContactSheetTitle(siteData.program.ctaLabel)}
+            onOpenContactSheet={() => openContactSheet(siteData.program.ctaLabel)}
           />
         );
       case ROUTES.WEBINAR:
         return (
           <WebinarScreen
-            onOpenVideoSheet={(video) => setActiveVideo(video)}
-            onOpenContactSheet={() => setContactSheetTitle(siteData.contact.zoomCard.title)}
+            onOpenVideoSheet={openVideoSheet}
+            onOpenContactSheet={() => openContactSheet(siteData.contact.zoomCard.title)}
+            onRequireAuth={() => requireAuth(null, 'watch')}
           />
         );
       case ROUTES.TESTIMONIALS:
-        return <TestimonialsScreen />;
+        return <TestimonialsScreen onRequireAuth={() => requireAuth(null, 'watch')} />;
       case ROUTES.PODCASTS:
-        return <PodcastsScreen onOpenVideoSheet={(podcast) => setActiveVideo(podcast)} />;
+        return <PodcastsScreen onOpenVideoSheet={openVideoSheet} />;
       case ROUTES.CONTACT:
         return (
           <ContactScreen
             onOpenCallSheet={() => setCallSheetOpen(true)}
-            onOpenZoomSheet={() => setContactSheetTitle(siteData.contact.zoomCard.title)}
+            onOpenZoomSheet={() => openContactSheet(siteData.contact.zoomCard.title)}
             onNavigate={navigate}
           />
         );
@@ -246,6 +328,7 @@ export default function App() {
             messages={chatMessages}
             userName={guestName}
             onSendMessage={handleSendChatMessage}
+            onRequireAuth={(reason) => requireAuth(null, reason || 'form')}
           />
         );
       case ROUTES.MENU:
@@ -261,9 +344,33 @@ export default function App() {
       case ROUTES.PROFILE:
         return (
           <ProfileScreen
+            isAuthenticated={isAuthenticated}
             userProfile={userProfile}
-            onEditDetails={() => setContactSheetTitle(siteData.contactForm.heading)}
+            onEditDetails={() => openContactSheet(siteData.contactForm.heading)}
+            onLogin={() => {
+              pendingAuthActionRef.current = null;
+              navigate(ROUTES.LOGIN);
+            }}
+            onRegister={() => {
+              pendingAuthActionRef.current = null;
+              navigate(ROUTES.REGISTER);
+            }}
             onLogout={handleLogout}
+          />
+        );
+      case ROUTES.LOGIN:
+        return (
+          <LoginScreen
+            defaultEmail={userProfile.email}
+            onLogin={handleLogin}
+            onGoRegister={() => navigate(ROUTES.REGISTER)}
+          />
+        );
+      case ROUTES.REGISTER:
+        return (
+          <RegisterScreen
+            onRegister={handleRegister}
+            onGoLogin={() => navigate(ROUTES.LOGIN)}
           />
         );
       default:
@@ -271,9 +378,9 @@ export default function App() {
           <HomeScreen
             guestName={guestName}
             onNavigate={navigate}
-            onOpenZoomSheet={() => setContactSheetTitle(siteData.contact.zoomCard.title)}
+            onOpenZoomSheet={() => openContactSheet(siteData.contact.zoomCard.title)}
             onOpenCallSheet={() => setCallSheetOpen(true)}
-            onOpenVideoSheet={(podcast) => setActiveVideo(podcast)}
+            onOpenVideoSheet={openVideoSheet}
           />
         );
     }
@@ -285,6 +392,7 @@ export default function App() {
       headerTitle={ROUTE_TITLES[currentRoute] || siteData.brand.name}
       showHeader={showHeader}
       showBack={showBack}
+      isAuthenticated={isAuthenticated}
       guestName={guestName}
       showBottomNav={showBottomNav}
       activeTab={currentRoute}
@@ -312,6 +420,23 @@ export default function App() {
       <VideoSheet
         video={activeVideo}
         onClose={() => setActiveVideo(null)}
+      />
+
+      <AuthAlertSheet
+        isOpen={Boolean(authAlertReason)}
+        reason={authAlertReason || 'watch'}
+        onClose={() => {
+          pendingAuthActionRef.current = null;
+          setAuthAlertReason(null);
+        }}
+        onLogin={() => {
+          setAuthAlertReason(null);
+          navigate(ROUTES.LOGIN);
+        }}
+        onRegister={() => {
+          setAuthAlertReason(null);
+          navigate(ROUTES.REGISTER);
+        }}
       />
 
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
